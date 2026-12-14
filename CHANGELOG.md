@@ -1,5 +1,24 @@
 # Evidencija izmjena
 
+## 1.1.2 — 2026-12-14
+- Agenti (`.claude/agents/`, svih sedam): u zaglavlje dodano polje `skills:`, koje pri pokretanju agenta ubacuje
+  cijeli sadržaj navedenih skillova u njegov kontekst. Dosad je u tekstu agenta stajalo „Prije rada učitaj skill …”,
+  a u retku `tools:` nije bilo alata `Skill`, pa su agenti radili bez protokola. Redak `tools:` nije mijenjan.
+  - `pgh-podaci`: `pgh-protokol`, `hc-plan-creator`
+  - `pgh-tehnicki`: `pgh-protokol`, `hc-scenario-analysis`, `hc-plan-creator`
+  - `pgh-financijski`: `pgh-protokol`, `hc-scenario-analysis`
+  - `pgh-pravnik`: `pgh-protokol`, `hc-plan-creator`
+  - `pgh-prostorni`: `pgh-protokol`
+  - `pgh-pisac`: `pgh-protokol`, `hc-plan-creator`, `formatiranje-studije`
+  - `pgh-kontrolor`: `pgh-protokol`, `revizija-dokumenata`, `hc-plan-creator`
+- Uvodni odlomak svakog agenta: „Prije rada učitaj skill(ove) …” zamijenjeno s „Već su ti učitani skillovi …”
+  (odnosno „Već ti je učitan skill …”), uz zaštitnu uputu — ako sadržaj skilla nije u kontekstu, agent prije rada
+  alatom Read čita njegov `SKILL.md` (`.claude/skills/<naziv>/` u projektu ili u korisničkoj mapi), gdje su i
+  `references/` i `scripts/` na koje skill upućuje.
+- Skill `revizija-dokumenata`: uklonjen odjeljak „Detaljne reference”, koji je upućivao na tri datoteke kojih u
+  repozitoriju nikad nije bilo (`references/financijski-pokazatelji.md`, `references/eu-i-hbor-provjere.md`,
+  `references/kontrolna-lista.md`). Sadržaj tih datoteka nije nadomješten.
+
 ## 1.1.1 — 2026-12-07
 - Ispravak skilla `pgh-power-bi` (dodan 2. 11. 2026., nakon verzije 1.0, bez zapisa u ovoj evidenciji): upućivao je
   na predložak u mapi `power-bi/karlovac/` „u ovom repozitoriju”, a te mape u repozitoriju nikad nije bilo. Sada

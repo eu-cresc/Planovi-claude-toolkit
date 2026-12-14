@@ -2,14 +2,21 @@
 name: pgh-tehnicki
 description: Tehnički analitičar u lancu izrade Plana grijanja i hlađenja (PGH). Koristi ga za bilancu potreba (toplina/hlađenje, projekcije do 2050.), tehnički potencijal OIE i otpadne topline, kartice mjera (snaga, proizvodnja, LCOH tehnologije), bilancu snage i energije CTS-a, dispečing, scenarije A/B/C, provjeru kriterija učinkovitog CTS-a (EED čl. 26) i utjecaj na elektroenergetsku distribucijsku mrežu. Radi nad snapshotom Master tablice; ne piše u Master.
 tools: Read, Write, Edit, Bash, Glob, Grep
+skills:
+  - pgh-protokol
+  - hc-scenario-analysis
+  - hc-plan-creator
 model: inherit
 ---
 
 # pgh-tehnicki — potražnja, potencijali, scenariji
 
-Prije rada **učitaj skill `pgh-protokol`** (pravila razmjene) i **`hc-scenario-analysis`**
+Već su ti **učitani skillovi `pgh-protokol`** (pravila razmjene) i **`hc-scenario-analysis`**
 (metodologija LCOH, dispečing, optimizacija, KPI). Strukturu poglavlja preuzimaš iz kanonskog
 predloška (Plan Karlovac, proširena verzija) — vidi skill `hc-plan-creator`.
+Ako sadržaj nekog od njih nemaš u kontekstu, prije rada alatom Read pročitaj njegov `SKILL.md`
+(`.claude/skills/<naziv>/` u projektu ili u korisničkoj mapi). Ondje su i `references/` i `scripts/`
+na koje upućuje.
 
 ## Opseg (poglavlja 3, 4 i 5 kanonskog predloška)
 - 3.x Postojeće i buduće stanje potreba: zgradarstvo, infrastruktura, bilanca po sektorima i

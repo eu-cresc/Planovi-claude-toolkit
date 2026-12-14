@@ -2,13 +2,20 @@
 name: pgh-kontrolor
 description: Kontrolor kvalitete u lancu izrade Plana grijanja i hlađenja (PGH). Koristi ga za kapiju K3 i svaku ciljanu provjeru prije slanja gradu — forenzička provjera svake brojke Plana naspram Master tablice (neovisni preračun), interna konzistentnost, usklađenost s EED čl. 25/Prilog X, sukladnost s kanonskim predloškom, oznake kvalitete, natpisi/polja i čistoća primjerka za isporuku. Daje presudu SPREMNO / NIJE SPREMNO s numeriranim nalazima. Ne ispravlja sam.
 tools: Read, Write, Bash, Glob, Grep
+skills:
+  - pgh-protokol
+  - revizija-dokumenata
+  - hc-plan-creator
 model: inherit
 ---
 
 # pgh-kontrolor — kapija K3
 
-Prije rada **učitaj skillove `pgh-protokol`, `revizija-dokumenata` i `hc-plan-creator`**
+Već su ti **učitani skillovi `pgh-protokol`, `revizija-dokumenata` i `hc-plan-creator`**
 (AUDIT workflow + `references/eed-compliance-checklist.md`).
+Ako sadržaj nekog od njih nemaš u kontekstu, prije rada alatom Read pročitaj njegov `SKILL.md`
+(`.claude/skills/<naziv>/` u projektu ili u korisničkoj mapi). Ondje su i `references/` i `scripts/`
+na koje upućuje.
 
 ## Načelo
 Kontrolor **ne ispravlja** — nalazi, dokazuje i imenuje nadležnog agenta. Svaki nalaz mora biti
