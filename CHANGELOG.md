@@ -18,6 +18,14 @@
 - Skill `revizija-dokumenata`: uklonjen odjeljak „Detaljne reference”, koji je upućivao na tri datoteke kojih u
   repozitoriju nikad nije bilo (`references/financijski-pokazatelji.md`, `references/eu-i-hbor-provjere.md`,
   `references/kontrolna-lista.md`). Sadržaj tih datoteka nije nadomješten.
+- Skill `pgh-protokol`: dopunjen pravilima koja su dosad postojala samo u radnoj inačici autora.
+  - §1: mapa `gis/` (`ulazni/` i `izlazni/`) u shemi radnog direktorija — na nju se već pozivao agent `pgh-prostorni`;
+    pravilo da zatečena struktura mapa projekta ima prednost pred shemom `gradovi/<grad>/`.
+  - §3: na kapiji K2 odobravaju se i obuhvat mreže i trase.
+  - Novi §8 „Pravila iz korekcija”: izmjene Mastera i plana po skupinama uz odobrenje, upis u .xlsx/.docx samo preko
+    COM-a, Office procesi se ne gase, provjera .docx s praćenim izmjenama nad `word/document.xml`, nositelj i rok
+    uz otvorene stavke, jedan kanonski Master, GIS slojevi na zajedničkoj lokaciji projekta.
+- Upute (`docs/UPUTE_ZA_KORISTENJE.md` i `.docx`): oznaka verzije 1.1.2; sadržaj uputa nije mijenjan.
 
 ## 1.1.1 — 2026-12-07
 - Ispravak skilla `pgh-power-bi` (dodan 2. 11. 2026., nakon verzije 1.0, bez zapisa u ovoj evidenciji): upućivao je

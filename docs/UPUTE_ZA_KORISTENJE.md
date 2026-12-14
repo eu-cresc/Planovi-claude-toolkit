@@ -2,7 +2,7 @@
 title: "PGH toolkit — upute za korištenje"
 subtitle: "Skillovi i agenti za izradu, reviziju i analitiku Planova grijanja i hlađenja"
 author: "REGEA — Odjel OIE"
-date: "Prosinac 2026., verzija 1.1.1"
+date: "Prosinac 2026., verzija 1.1.2"
 lang: hr
 toc-title: "Sadržaj"
 ---

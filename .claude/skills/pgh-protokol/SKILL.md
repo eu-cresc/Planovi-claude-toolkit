@@ -25,11 +25,18 @@ gradovi/<grad>/
 │   ├── tehnicki/
 │   ├── financijski/
 │   ├── pravni/
-│   └── prostorni/            # GIS: slojevi, karte, trase (pgh-prostorni)
+│   └── prostorni/
+├── gis/                      # ulazni/ (izvoz iz gradskog GIS-a) i izlazni/ (novi slojevi, karte)
 ├── plan/                     # radna verzija .docx
 ├── revizija/                 # nalazi kontrolora, registri brojki
 └── ODLUKE.md                 # dnevnik kapija i odluka korisnika
 ```
+
+> **Zatečena struktura ima prednost** (pravilo OP-01, §8): shema `gradovi/<grad>/` vrijedi samo kad
+> projekt nema vlastitu strukturu mapa.
+> Ako je ima, glavna sesija u uputi agentu navodi mapiranje (plan, Master, ulazi, GIS, mapa za
+> nalaze) i agent radi isključivo u njoj; nove mape po ovoj shemi se ne stvaraju. Putanje iz
+> ostatka protokola (`radni/…`, `master-sheet/…`, `ODLUKE.md`) tada se čitaju kroz to mapiranje.
 
 Konačni Plan i Master Sheet žive na **dijeljenoj SharePoint lokaciji (Project ESCALATE)**.
 Lokalni direktorij je radni prostor, nikad kanon.
@@ -84,7 +91,7 @@ Izvor: <MS!List!raspon ili vanjski izvor s godinom>   Kvaliteta: [M] / [P] / [O]
   vanjskog izvora s godinom. Brojka bez toga je *orphan number* i pisac je odbija preuzeti.
 - **ID pretpostavke je trajan.** Jednom dodijeljen ID se ne mijenja ni ne reciklira. Prefiksi:
   `P-POD-` (podaci), `P-TEH-` (tehnički), `P-FIN-` (financijski), `P-PRA-` (pravni),
-  `P-PRO-` (prostorni / GIS).
+  `P-PRO-` (prostorni).
 - **Oznaka kvalitete uz svaku tablicu i svaku brojku koja nije mjerena:**
   `[M]` mjereni podatak · `[P]` modelirana procjena (uz referencu na metodu)
   `[O]` otvorena stavka (nedostaje, nije popunjeno).
@@ -104,7 +111,7 @@ glavnoj sesiji i staje. Odluku korisnika glavna sesija upisuje u `ODLUKE.md`.
 | Kapija | Kad | Tko je do tada radio | Što se odobrava |
 |---|---|---|---|
 | **K1 — Ulazi** | prije modeliranja | pgh-podaci | inventar podataka, popis rupa, predložene metode kompenzacije, zahtjev prema gradu |
-| **K2 — Scenariji** | prije pisanja | pgh-tehnicki, pgh-financijski, pgh-pravnik, pgh-prostorni | izbor scenarija, kombinacija izvora, dinamika, pravna izvedivost |
+| **K2 — Scenariji** | prije pisanja | pgh-tehnicki, pgh-prostorni, pgh-financijski, pgh-pravnik | izbor scenarija, kombinacija izvora, dinamika, obuhvat mreže i trase, pravna izvedivost |
 | **K3 — Isporuka** | prije slanja gradu | pgh-pisac, pgh-kontrolor | nalaz kontrolora bez blokirajućih stavki |
 
 ---
@@ -170,3 +177,20 @@ python3 -c "import openpyxl, docx, pandas, numpy, scipy; print('OK')"
   `data_only=True` za vrijednosti. Razlika među njima je čest izvor nalaza.
 - Ako `numpy_financial` ili `pulp` nedostaju: anuitet, NPV i IRR implementiraj izravno,
   a optimizaciju vodi greedy postupkom ili preko `scipy.optimize.linprog`.
+
+---
+
+## 8. Pravila iz korekcija
+
+Pravila nastala iz korisnikovih korekcija imaju prednost pred ovim protokolom. U REGEA-i se vode u
+internoj bazi znanja (`REGEA_KB\lekcije\pravila.md`), odakle su i oznake u nastavku; tko tu bazu nema,
+primjenjuje ih kako su ovdje napisana. Za lanac su posebno važna:
+- **OP-01** zatečena struktura projekta (§1).
+- **OP-02** izmjene Mastera i plana: numerirani popis u skupinama, odobrenje po skupinama,
+  sigurnosna kopija i `LOG_IZMJENA` (dopunjuje §4).
+- **PO-01, OP-04** upis u .xlsx s grafikonima i .docx s poljima samo preko COM-a (`DispatchEx`);
+  openpyxl samo za čitanje (`read_only=True`, izričit `max_row`) (§7); Office procese nikad ne gasiti.
+- **OP-05** .docx s praćenim izmjenama provjerava se nad `word/document.xml` (prihvaćeno / odbijeno).
+- **EN-03** `OTVORENE STAVKE` (§2): uz „tražiti od” nositelj i rok vezan uz kapiju, bez izmišljenih datuma.
+- **EN-07, PO-02** alati i dashboardi računaju u jednom kanonskom Masteru.
+- **EN-10** GIS slojevi: najprije zajednička lokacija projekta i Master, tek onda novi izvoz.
