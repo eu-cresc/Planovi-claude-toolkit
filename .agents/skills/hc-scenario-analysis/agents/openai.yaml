@@ -1,0 +1,7 @@
+interface:
+  display_name: hc-scenario-analysis
+  short_description: Model H&C demand, least-cost scenarios and LCOH
+  default_prompt: Use hc-scenario-analysis for the current authorized H&C task; first
+    confirm inputs and limits.
+policy:
+  allow_implicit_invocation: false

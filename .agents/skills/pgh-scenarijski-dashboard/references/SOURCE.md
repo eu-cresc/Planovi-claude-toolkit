@@ -1,0 +1,3 @@
+# Source / Sursă
+Adaptation v0.3 of pgh-scenarijski-dashboard, based on upstream https://github.com/ivanprzulj-max/Planovi-claude-toolkit, REGEA (2026) and the bilingual v0.2 reference translation.
+The original licence (EUPL v1.2) is enclosed as EUPL-LICENCE. Original reference documents and scripts remain attributed to original contributors. Adaptation is additive, not an endorsement by source authors. For optional Graphify, see its Apache-2.0 LICENSE and NOTICE; original notice refers to LICENSE-MIT (not present in supplied upstream archive). Prior-host instructions and any historical numeric/regulatory values are reference material only; use the v0.3 SKILL.md runtime rules.

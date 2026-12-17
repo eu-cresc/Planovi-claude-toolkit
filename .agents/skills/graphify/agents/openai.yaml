@@ -1,0 +1,7 @@
+interface:
+  display_name: graphify
+  short_description: Build/query a local evidence graph
+  default_prompt: Use graphify for the current authorized H&C task; first confirm
+    inputs and limits.
+policy:
+  allow_implicit_invocation: false

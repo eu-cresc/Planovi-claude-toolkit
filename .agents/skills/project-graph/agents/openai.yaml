@@ -1,0 +1,7 @@
+interface:
+  display_name: project-graph
+  short_description: Consult an existing project evidence graph before searching
+  default_prompt: Use project-graph for the current authorized H&C task; first confirm
+    inputs and limits.
+policy:
+  allow_implicit_invocation: false

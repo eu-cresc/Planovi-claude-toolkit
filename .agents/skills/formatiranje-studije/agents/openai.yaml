@@ -1,0 +1,7 @@
+interface:
+  display_name: formatiranje-studije
+  short_description: Create or check a study using the canonical REGEA Word template
+  default_prompt: Use formatiranje-studije for the current authorized H&C task; first
+    confirm inputs and limits.
+policy:
+  allow_implicit_invocation: false
